@@ -1,5 +1,6 @@
 import java.util.ArrayList;
-//
+import java.util.Collections;
+import java.util.Scanner;
 
 public class driver {
     
@@ -13,6 +14,9 @@ public class driver {
 
     public static ArrayList<cardClass> deck = new ArrayList<>();
     public static ArrayList<cardClass> shuffledDek = new ArrayList<>();
+    public static ArrayList<cardClass> playerHand = new ArrayList<>();
+    public static ArrayList<cardClass> comHand = new ArrayList<>();
+
     public static int health;
     public static int playerMoves;
     public static int comMoves;
@@ -65,8 +69,50 @@ public class driver {
             deck.add(d2);
             deck.add(d3);
         }
-        
     }
+
+    public static void drawCards() {
+        playerHand.add(deck.remove(0));
+    }
+    public static void comDraw() {
+        comHand.add(deck.remove(0));
+    }
+
+    public static void gameDriver() {
+        String input;
+        Scanner scanner = new Scanner(System.in);
+        
+        for (int i = 0; i < 7; i++) {
+            drawCards();
+            comDraw();
+        }
+        
+        while (playerHand.size() > 0) {
+            System.out.println(YELLOW+"You have " + playerHand.size() + " cards currently"+ANSI_RESET); 
+            System.out.println(RED+"Your hand: "+ ANSI_RESET+ playerHand);
+            System.out.println(ANSI_UNDERLINE+"What action do you want to do: 1. Draw, ");
+        }
+    }
+
+    public static ArrayList<cardClass> shuffledDeck = new ArrayList<>();
+    
+    public static void shuffleCards() {
+        // make the deck, then make the shuffled deck
+        makeDeck();
+        Collections.shuffle(deck);
+    }
+
+    public static int indexCards(String card) {
+        int num = 0;
+        for (int i = 0; i < playerHand.size(); i++) {
+            if (playerHand.get(i).getCardType().equals(card)) {
+                num++;
+            }
+        }
+        return num;
+    }  
+
+    
     public static void main(String[] args) {
         //
         System.out.println(BLUE+"Welcome to unnamed card game!\nYou play by 1. Drawing a card, 2. Playing a card (or buying one) and 3. Discarding a card (Only if you have more than 7 cards) "+ANSI_RESET);
