@@ -17,6 +17,7 @@ public class driver {
     public static ArrayList<cardClass> playerHand = new ArrayList<>();
     public static ArrayList<cardClass> comHand = new ArrayList<>();
     public static ArrayList<cardClass> discardPile = new ArrayList<>();
+    public static ArrayList<cardClass> shop = new ArrayList<>();
 
     public static int health;
     public static int playerMoves;
@@ -41,23 +42,39 @@ public class driver {
     */
     
     public static ArrayList<cardClass> makeDeck() {
-        // make 30 gold cards0
-        for (int i = 0; i < 30; i++) {
-            cardClass c1 = new cardClass("Gold", 10);
+        // make 30 gold cards
+        // 9, gold 5
+        // 11, gold 10
+        // 5, gold 15
+        // 5, gold 20
+        for (int i = 0; i < 9; i++) {
+            cardClass c1 = new cardClass("Gold", 5);
             deck.add(c1);
+        }
+        for (int i = 0; i < 11; i++) {
+            cardClass c2 = new cardClass("Gold", 10);
+            deck.add(c2);
+        }
+        for (int i = 0; i < 5; i++) {
+            cardClass c19 = new cardClass("Gold", 15);
+            deck.add(c19);
+        }
+        for (int i = 0; i < 5; i++) {
+            cardClass c45 = new cardClass("Gold", 20);
+            deck.add(c45);
         }
 
         // make buildings
         for (int i = 0; i < 10; i++) {
-            cardClass c2 = new cardClass("Hall", 10, " ");
+            cardClass c2 = new cardClass("Base Building", 5, " ");
             deck.add(c2);
         }
         for (int i = 0; i < 5; i++) {
-            cardClass c3 = new cardClass("Massive Hall", 15, " ");
+            cardClass c3 = new cardClass("Outpost", 10, " ");
             deck.add(c3);
         }
         for (int i = 0; i < 5; i++) {
-            cardClass c4 = new cardClass("Mansion", 20, " ");
+            cardClass c4 = new cardClass("Army Base", 20, " ");
             deck.add(c4);
         }
 
@@ -100,20 +117,104 @@ public class driver {
         discardPile.add(playerHand.get(index));
     }
 
-    public static void startGame() {
-        
+    public static void startGame() {   
         // makeDeck();
         shuffleCards();
-        
         for (int i = 0; i < 7; i++) {
             drawCards();
-            comDraw(); 
+            comDraw();
         }
-        
+    }
+
+    public static ArrayList<cardClass> threeCardsShop = new ArrayList<>();
+    public static void generateShop() {
+        for (int i = 0; i < 12; i++) {
+            cardClass c1 = new cardClass("Armory", 25, "30");
+            shop.add(c1);
+        }
+        for (int i = 0; i < 7; i++) {
+            cardClass c2 = new cardClass("Plane Hanger", 30, "50");
+            shop.add(c2);
+        }
+        for (int i = 0; i < 4; i++) {
+            cardClass c3 = new cardClass("Pentagon", 37, "65");
+            shop.add(c3);
+        }
+        Collections.shuffle(shop);
+        for (int i = 0; i < 3; i++) {
+            threeCardsShop.add(shop.remove(i));
+            // add the 3 cards to the shop
+        }
+    }
+
+    public static void getAdvice() {
+        System.out.println("Your hand is " + playerHand);
+        int buildings = 0;
+        int baseScore = 0;
+        int baseBuildingCount = 0;
+        int fiveGoldC = 0;
+        for (int i = 0; i < playerHand.size(); i++) {
+            if (playerHand.get(i).getCardType().equals("Outpost") || playerHand.get(i).getCardType().equals("Army Base") || playerHand.get(i).getCardType().equals("Base Building")) {
+                buildings++;
+            }
+            if (playerHand.get(i).getCardType().equals("Outpost")) {
+                baseScore += 15;
+            }
+            else if (playerHand.get(i).getCardType().equals("Army Base")) {
+                baseScore += 20;
+            }
+            else if (playerHand.get(i).getCardType().equals("Base Building")) {
+                baseScore += 10;
+                baseBuildingCount++;
+            }
+            else {
+                System.out.println("ERROR");
+            }
+            if (playerHand.get(i).getGold() == 5) {
+                fiveGoldC++;
+            }
+        }
+        if (buildings < 3) {
+            System.out.println("You need to get more buildings!");
+        }
+        else if (baseBuildingCount >= 3 || baseScore < 30) {
+            System.out.println("You have too many Base Buildings so focus on buildings with higher score values!");
+        }
+        if (fiveGoldC > 2) {
+            System.out.println("You need to discard your low gold cards like the 5 gold ones ");
+        }
+
+    }
+
+    public static void shop() {
+        Scanner scanner = new Scanner(System.in);
+        int choice = 1000000;
+        while (choice != 4) {
+            System.out.println("Welcome to the shop! Do you want to 1. View your hand, 2. Look at things to buy, 3. Get advice on what to buy, 4. Exit shop");
+            choice = scanner.nextInt();
+            if (choice == 1) {
+                System.out.println("Your hand: " + playerHand);
+            }
+            else if (choice == 2) {
+                generateShop();
+                System.out.println(threeCardsShop);
+            }
+            else if (choice == 3) {
+                getAdvice();
+            }
+            else {
+                System.out.println("Invalid Input");
+            }
+        }
+    }
+
+    public static void playCard() {
+        System.out.println("Your hand: " + playerHand);
+        System.out.println("");
     }
 
     public static void gameDriver() {
-
+        startGame();
         String input;
         Scanner scanner = new Scanner(System.in);
         int intInput;
@@ -122,14 +223,15 @@ public class driver {
             System.out.println(YELLOW+"You have " + playerHand.size() + " cards currently"+ANSI_RESET);
             System.out.println(RED+"Your hand: "+ ANSI_RESET+ playerHand);
             // System.out.println("\nDECK:"+shuffledDeck+"\n");
-            System.out.println(ANSI_UNDERLINE+"1. Drawing a card, 2. Playing a card (or buying one) and 3. Discarding a card (Only if you have more than 7 cards"+ANSI_RESET);
+            System.out.println(ANSI_UNDERLINE+"1. Drawing a card, 2. Playing a card, 3. Buy cards, and 4. Discarding a card (Only if you have more than 7 cards"+ANSI_RESET);
             intInput = scanner.nextInt();
             if (intInput == 1) {
                 System.out.println("Drawing a new card");
                 drawCards();
             }
             else if (intInput == 2) {
-                System.out.println("");
+                System.out.println("Playing card...");
+                playCard();
             }
             else if (intInput == 3) {
                 System.out.println("");

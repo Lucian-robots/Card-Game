@@ -36,6 +36,9 @@ public class cardClass {
         return actionValue;
     }
 
+    public void print(String string) {
+        System.out.println(string);
+    }
     // toString needs to be specific for different cards
     @Override
     public String toString() {
