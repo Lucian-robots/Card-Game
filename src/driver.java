@@ -13,9 +13,10 @@ public class driver {
     public static final String ANSI_RESET = "\u001B[0m";
 
     public static ArrayList<cardClass> deck = new ArrayList<>();
-    public static ArrayList<cardClass> shuffledDek = new ArrayList<>();
+    public static ArrayList<cardClass> shuffledDeck = new ArrayList<>();
     public static ArrayList<cardClass> playerHand = new ArrayList<>();
     public static ArrayList<cardClass> comHand = new ArrayList<>();
+    public static ArrayList<cardClass> discardPile = new ArrayList<>();
 
     public static int health;
     public static int playerMoves;
@@ -39,10 +40,10 @@ public class driver {
 
     */
     
-    public static void makeDeck() {
+    public static ArrayList<cardClass> makeDeck() {
         // make 30 gold cards0
         for (int i = 0; i < 30; i++) {
-            cardClass c1 = new cardClass("Gold");
+            cardClass c1 = new cardClass("Gold", 10);
             deck.add(c1);
         }
 
@@ -62,13 +63,14 @@ public class driver {
 
         // action cards
         for (int i = 0; i < 20; i++) {
-            cardClass d1 = new cardClass("Extra Turn", 2);
-            cardClass d2 = new cardClass("Draw Card", 2);
-            cardClass d3 = new cardClass("Skip next Turn", 0);
+            cardClass d1 = new cardClass("Extra Turn", 2, 0);
+            cardClass d2 = new cardClass("Draw Card", 2, 0);
+            cardClass d3 = new cardClass("Skip next Turn", 0, 0);
             deck.add(d1);
             deck.add(d2);
             deck.add(d3);
         }
+        return deck;
     }
 
     public static void drawCards() {
@@ -77,29 +79,11 @@ public class driver {
     public static void comDraw() {
         comHand.add(deck.remove(0));
     }
-
-    public static void gameDriver() {
-        String input;
-        Scanner scanner = new Scanner(System.in);
-        
-        for (int i = 0; i < 7; i++) {
-            drawCards();
-            comDraw();
-        }
-        
-        while (playerHand.size() > 0) {
-            System.out.println(YELLOW+"You have " + playerHand.size() + " cards currently"+ANSI_RESET); 
-            System.out.println(RED+"Your hand: "+ ANSI_RESET+ playerHand);
-            System.out.println(ANSI_UNDERLINE+"What action do you want to do: 1. Draw, ");
-        }
-    }
-
-    public static ArrayList<cardClass> shuffledDeck = new ArrayList<>();
     
     public static void shuffleCards() {
         // make the deck, then make the shuffled deck
-        makeDeck();
-        Collections.shuffle(deck);
+        shuffledDeck = makeDeck();
+        Collections.shuffle(shuffledDeck); 
     }
 
     public static int indexCards(String card) {
@@ -110,11 +94,56 @@ public class driver {
             }
         }
         return num;
-    }  
-
+    }
     
+    public static void discard(int index) {
+        discardPile.add(playerHand.get(index));
+    }
+
+    public static void startGame() {
+        
+        // makeDeck();
+        shuffleCards();
+        
+        for (int i = 0; i < 7; i++) {
+            drawCards();
+            comDraw(); 
+        }
+        
+    }
+
+    public static void gameDriver() {
+
+        String input;
+        Scanner scanner = new Scanner(System.in);
+        int intInput;
+        // should be when they stop playing
+        while (playerHand.size() > 0) {
+            System.out.println(YELLOW+"You have " + playerHand.size() + " cards currently"+ANSI_RESET);
+            System.out.println(RED+"Your hand: "+ ANSI_RESET+ playerHand);
+            // System.out.println("\nDECK:"+shuffledDeck+"\n");
+            System.out.println(ANSI_UNDERLINE+"1. Drawing a card, 2. Playing a card (or buying one) and 3. Discarding a card (Only if you have more than 7 cards"+ANSI_RESET);
+            intInput = scanner.nextInt();
+            if (intInput == 1) {
+                System.out.println("Drawing a new card");
+                drawCards();
+            }
+            else if (intInput == 2) {
+                System.out.println("");
+            }
+            else if (intInput == 3) {
+                System.out.println("");
+            }
+            else {
+                gameDriver();
+            }
+        }
+    }
+
+
+
     public static void main(String[] args) {
-        //
-        System.out.println(BLUE+"Welcome to unnamed card game!\nYou play by 1. Drawing a card, 2. Playing a card (or buying one) and 3. Discarding a card (Only if you have more than 7 cards) "+ANSI_RESET);
+        System.out.println(BLUE+"Welcome to unnamed card game!\n"+ANSI_RESET);
+        gameDriver();
     }
 }
