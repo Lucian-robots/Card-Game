@@ -22,6 +22,10 @@ public class driver {
     public static int health;
     public static int playerMoves;
     public static int comMoves;
+    public static int playerDraw;
+    public static int computerDraw;
+    public static int playerTurns;
+    public static boolean playerSkipped;
 
 
     // make the deck
@@ -209,8 +213,26 @@ public class driver {
     }
 
     public static void playCard() {
+        Scanner scanner = new Scanner(System.in);
         System.out.println("Your hand: " + playerHand);
-        System.out.println("");
+        System.out.println(ANSI_UNDERLINE+"\nWhat card do you want to play? 1-" + playerHand.size() + ANSI_RESET + "\n" );
+        int card = scanner.nextInt();
+        card-=1;
+        cardClass c1 = playerHand.get(card);
+        if (c1.getCardType().equals("Draw 2")) {
+            System.out.println("Player can draw 2");
+            playerDraw+=2;
+        }
+        else if (c1.getCardType().equals("Extra Turn")) {
+            playerTurns++;
+        }
+        else if (c1.getCardType().equals("Skip next player")) {
+            playerSkipped = true;
+        }
+        else {
+            System.out.println("ERROR");
+        }
+
     }
 
     public static void gameDriver() {
@@ -239,6 +261,16 @@ public class driver {
             else {
                 gameDriver();
             }
+            
+
+
+            //
+            if (playerTurns == 1) {
+                System.out.println(RED+"You have an extra turn"+ANSI_RESET);
+            }
+            else {
+
+            }
         }
     }
 
@@ -248,4 +280,25 @@ public class driver {
         System.out.println(BLUE+"Welcome to unnamed card game!\n"+ANSI_RESET);
         gameDriver();
     }
+
+
+    // computer bot. I want to die
+    public static void computerController() {
+        System.out.println("Computer turn");
+        if (true) {
+            
+        }
+    }
+    public static int searchCardComputer(String card) {
+        int count = 0;
+        for (int i = 0; i < comHand.size(); i++) {
+            if (comHand.get(i).getCardType().equals(card)) {
+                count++;
+            }
+        }
+        return count;
+        
+    }
+
 }
+ 
