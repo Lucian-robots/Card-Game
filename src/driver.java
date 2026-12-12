@@ -213,6 +213,8 @@ public class driver {
     }
 
     public static void buyCard() {
+        int cardPrice;
+        int playerDebt = 0;
         Scanner scanner = new Scanner(System.in);
         System.out.println("What card do you want to buy: " + shop + " enter a value 1-3");
         int choice = scanner.nextInt();
@@ -221,14 +223,30 @@ public class driver {
             System.out.println("Invalid Input");
             buyCard();
         }
-        else {
-            indexGold();
-            for (int i = 0; i < playerHand.size(); i++) {
-                System.out.println("What gold card will you use");
+        else {  
+            cardClass cardToBuy = shop.get(choice);
+            cardPrice = cardToBuy.getBlank();
+            
+            if (getAllGold() < cardPrice) {
+                System.out.println("You do not have enough money gng xd");
             }
-            System.out.println(playerGold + " Pick the gold card you want to use to pay");
-            int goldIndex = 
+
+            else {
+                while (playerDebt < cardPrice) {
+                    indexGold();
+                    for (int i = 0; i < playerHand.size(); i++) {
+                        System.out.println("What gold card will you use"); 
+                    }
+                    System.out.println(playerGold + " Pick the gold card you want to use to pay 1-" + playerGold.size());
+                    int goldIndex = scanner.nextInt();
+                    goldIndex-=1;
+                    playerDebt+=playerGold.get(goldIndex).getGold();
+                }
+            }
+            System.out.println("You bought the card!");
+            playerHand.add(shop.remove(choice));
         }
+        System.out.println("Exitting shop..."); 
     }
 
     public static ArrayList<cardClass> playerGold = new ArrayList<>();
@@ -238,6 +256,14 @@ public class driver {
                 playerGold.add(playerHand.get(i));
             }
         }
+    }
+
+    public static int getAllGold() {
+        int total = 0;
+        for (int i = 0; i < playerGold.size(); i++) {
+            total += playerGold.get(i).getGold();
+        }
+        return total;
     }
 
     public static void playCard() {
@@ -302,7 +328,39 @@ public class driver {
         }
     }
 
+    // will return any stat about their hand like total gold, b-health, goofy card count 
+    public static void getStat(String thing, String player) {
+        ArrayList<cardClass> poop = new ArrayList<>();
+        
+        if (player.equals("Player")) {
+            if (thing.equals("b-health")) {
+                int totalh = 0;
+                for (int i = 0; i < playerHand.size(); i++) {
+                    if (playerHand.get(i).getBuildingH() > 0) {
+                        poop.add(playerHand.get(i));                        
+                    }
+                }
+                for (int z = 0; z < poop.size(); z++) {
+                    totalh += poop.get(z).getBuildingH();
+                }
 
+            }
+            else if (thing.equals("goofy")) {
+                
+                for (int x = 0; x < playerHand.size(); x++) {
+                    if (playerHand.get(x).getActionValue() > 0) {
+                        poop.add(playerHand.get(x));
+                    }
+                }
+                for (int i = 0; i < poop.size(); i++) {
+                    
+                }
+            }
+        }
+        else {
+            
+        }
+    }
 
     public static void main(String[] args) {
         System.out.println(BLUE+"Welcome to unnamed card game!\n"+ANSI_RESET);
@@ -334,5 +392,11 @@ public class driver {
         
     }
 
+    // bot shop
+    public static void botShop() {
+        if (true) {
+            
+        }
+    }
+
 }
- 
