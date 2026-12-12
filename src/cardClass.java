@@ -4,7 +4,7 @@ public class cardClass {
     int goldAmount;
     int buildingHealth;
     int actionValue;
-    
+    String blank;
 
     public cardClass(String tempType){
         this.cardType = tempType;
@@ -13,9 +13,10 @@ public class cardClass {
         cardType = tempType;
         goldAmount = tempGold;
     }
-    public cardClass(String tempType, int tempBuildingHealth, String blank) {
+    public cardClass(String tempType, int tempBuildingHealth, String tempBlank) {
         cardType = tempType;
         buildingHealth = tempBuildingHealth;
+        blank = tempBlank;
     }
     public cardClass(String tempType, int tempActionValue, int turns) {
         cardType = tempType;
@@ -34,6 +35,10 @@ public class cardClass {
     }
     public int getActionValue() {
         return actionValue;
+    }
+    public int getBlank() {
+        int num = Integer.parseInt(blank);
+        return num;
     }
 
     public void print(String string) {

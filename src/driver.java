@@ -212,6 +212,34 @@ public class driver {
         }
     }
 
+    public static void buyCard() {
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("What card do you want to buy: " + shop + " enter a value 1-3");
+        int choice = scanner.nextInt();
+        choice -=1;
+        if (!(choice >= 0 || choice <= 2)) {
+            System.out.println("Invalid Input");
+            buyCard();
+        }
+        else {
+            indexGold();
+            for (int i = 0; i < playerHand.size(); i++) {
+                System.out.println("What gold card will you use");
+            }
+            System.out.println(playerGold + " Pick the gold card you want to use to pay");
+            int goldIndex = 
+        }
+    }
+
+    public static ArrayList<cardClass> playerGold = new ArrayList<>();
+    public static void indexGold() {
+        for (int i = 0; i < playerHand.size(); i++) {
+            if (playerHand.get(i).getCardType().equals("Gold")) {
+                playerGold.add(playerHand.get(i));
+            }
+        }
+    }
+
     public static void playCard() {
         Scanner scanner = new Scanner(System.in);
         System.out.println("Your hand: " + playerHand);
@@ -285,11 +313,17 @@ public class driver {
     // computer bot. I want to die
     public static void computerController() {
         System.out.println("Computer turn");
-        if (true) {
-            
+        if (searchCom("Gold") > 3) {
+            shop();
+            int max = Integer.MIN_VALUE;
+            for (int i = 0; i < 3; i++) {
+                if (shop.get(i).getBuildingH() > 10) {
+                    buyCard();
+                }
+            }
         }
     }
-    public static int searchCardComputer(String card) {
+    public static int searchCom(String card) {
         int count = 0;
         for (int i = 0; i < comHand.size(); i++) {
             if (comHand.get(i).getCardType().equals(card)) {
