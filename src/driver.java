@@ -328,14 +328,26 @@ public class driver {
         }
     }
 
+    public static int getStatShop(int minHealth) {
+        int max = Integer.MIN_VALUE;
+        for (int i = 0; i < shop.size(); i++) {
+            if (shop.get(i).getBuildingH() > minHealth) {
+                if (shop.get(i).getBuildingH() > max) {
+                    max = shop.get(i).getBuildingH();
+                }
+            }
+        }
+        return max;
+    }
+
     // will return any stat about their hand like total gold, b-health, goofy card count 
-    public static void getStat(String thing, String player) {
+    public static int getStat(String thing, String player) {
         ArrayList<cardClass> poop = new ArrayList<>();
-        
+        int totalh = 0;
         if (player.equals("Player")) {
-            if (thing.equals("b-health")) {
-                int totalh = 0;
-                for (int i = 0; i < playerHand.size(); i++) {
+            if (thing.equals("b-health")) { 
+                
+              for (int i = 0; i < playerHand.size(); i++) {
                     if (playerHand.get(i).getBuildingH() > 0) {
                         poop.add(playerHand.get(i));                        
                     }
@@ -343,23 +355,23 @@ public class driver {
                 for (int z = 0; z < poop.size(); z++) {
                     totalh += poop.get(z).getBuildingH();
                 }
-
             }
-            else if (thing.equals("goofy")) {
-                
-                for (int x = 0; x < playerHand.size(); x++) {
-                    if (playerHand.get(x).getActionValue() > 0) {
-                        poop.add(playerHand.get(x));
-                    }
-                }
-                for (int i = 0; i < poop.size(); i++) {
-                    
-                }
-            }
+            return totalh;
         }
         else {
-            
+            if (thing.equals("b-health")) {
+                
+              for (int i = 0; i < comHand.size(); i++) {
+                    if (comHand.get(i).getBuildingH() > 0) {
+                        poop.add(comHand.get(i));                        
+                    }
+                }
+                for (int z = 0; z < poop.size(); z++) {
+                    totalh += poop.get(z).getBuildingH();
+                }
+            }
         }
+        return totalh;
     }
 
     public static void main(String[] args) {
@@ -394,8 +406,9 @@ public class driver {
 
     // bot shop
     public static void botShop() {
-        if (true) {
-            
+        if (getStat("building-h", "computer") < 30) {
+            //buy good health card
+
         }
     }
 
