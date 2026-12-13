@@ -151,6 +151,7 @@ public class driver {
             threeCardsShop.add(shop.remove(i));
             // add the 3 cards to the shop
         }
+        // make the 3 card shop for the methods later
     }
 
     public static void getAdvice() {
@@ -225,7 +226,7 @@ public class driver {
         int cardPrice;
         int playerDebt = 0;
         Scanner scanner = new Scanner(System.in);
-        System.out.println("What card do you want to buy: " + shop + " enter a value 1-3");
+        System.out.println("What card do you want to buy: " + threeCardsShop + " enter a value 1-3");
         int choice = scanner.nextInt();
         choice -=1;
         if (!(choice >= 0 || choice <= 2)) {
@@ -233,7 +234,7 @@ public class driver {
             buyCard();
         }
         else {  
-            cardClass cardToBuy = shop.get(choice);
+            cardClass cardToBuy = threeCardsShop.get(choice);
             cardPrice = cardToBuy.getBlank();
             
             if (getAllGold() < cardPrice) {
@@ -252,7 +253,7 @@ public class driver {
                     playerDebt+=playerGold.get(goldIndex).getGold();
                 }
                 System.out.println("You bought the card!");
-                playerHand.add(shop.remove(choice));
+                playerHand.add(threeCardsShop.remove(choice));
             }
         }
         System.out.println("Exitting shop..."); 
@@ -312,9 +313,10 @@ public class driver {
             intInput = scanner.nextInt();
             if (intInput == 1) {
                 System.out.println("Drawing a new card");
-                drawCards();
-            }
+                drawCards(); 
+            } 
             else if (intInput == 2) {
+                // use play card 
                 System.out.println("Playing card...");
                 playCard();
             }
@@ -333,7 +335,7 @@ public class driver {
             }
             
             if (playerHand.size() > 10) {
-                System.out.println("Your hand is too big so you have to discard");
+                System.out.println(BLUE+"Your hand is too big so you have to discard"+ANSI_RESET);
                 System.out.println("What will you discard: " + playerHand + " Enter a card 1-" + playerHand.size() + " to discard");
                 int discardIndex = scanner.nextInt();
                 discardIndex -= 1;
@@ -435,22 +437,21 @@ public class driver {
     public static void computerController() {
         System.out.println("Computer turn");
         if (searchCom("Gold") > 3) {
-            System.out.println("Com is buying a card");
+            System.out.println("Com is buying a card"); 
             // shop();
             int max = Integer.MIN_VALUE;
             for (int i = 0; i < 3; i++) {
                 if (shop.get(i).getBuildingH() > 10) {
-                    buyCard();
+                    compBuyCard();
                 }
             } 
         }
         else if (indexActionCards() >= 3) {
-            System.out.println("Computer Discarding");
+            System.out.println("Computer Discarding"); // discard the action card
             discard("Action", "Computer");
         }
         else if (comHand.size() > 10) {
-            discard("Gold", "Computer");
-            
+            discard("Gold", "Computer"); 
         }
         else {
             drawCardCom();
@@ -494,7 +495,7 @@ public class driver {
         return total;
     }
 
-    public static void compBuyCard(int shopIndex) {
+    public static void compBuyCard() {
         int comDebt = 0;
         int index = 0;
         int cardPrice = bestCardShop.getBlank();
@@ -505,11 +506,21 @@ public class driver {
                 index++;
             }
             comHand.add(bestCardShop);
-            
         }
         else {
             // don't buy anything if com doesn't have any money
         }
+    }
+
+    public static void endGame() {
+        int playerTotal = 0;
+        int comTotal = 0;
+        for (int i = 0; i < playerHand.size(); i++) {
+            playerTotal += playerHand.get(i).getBuildingH();
+        } 
+        for (int z = 0; z < comHand.size(); z++) {
+            comTotal += comHand.get(z).getBuildingH();
+        } 
     }
 
 }
