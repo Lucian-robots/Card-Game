@@ -86,7 +86,7 @@ public class driver {
         for (int i = 0; i < 20; i++) {
             cardClass d1 = new cardClass("Extra Turn", 2, 0);
             cardClass d2 = new cardClass("Draw Card", 2, 0);
-            cardClass d3 = new cardClass("Skip next Turn", 0, 0);
+            cardClass d3 = new cardClass("Skip next Turn", 1, 0);
             deck.add(d1);
             deck.add(d2);
             deck.add(d3);
@@ -117,6 +117,7 @@ public class driver {
         return num;
     }
     
+    // prob changing this
     public static void discard(int index) {
         discardPile.add(playerHand.get(index));
     }
@@ -328,12 +329,33 @@ public class driver {
         }
     }
 
+    public static void discard(String type, String player) {
+        if (player.equals("Player")) {
+
+        }  
+        else if (player.equals("Computer")) {
+            
+            if (type.equals("Action")) {
+                discardPile.add(comHand.remove(indexCardsCom("Skip next Turn")));
+            }
+            else if (type.equals("Gold")) {
+
+            }
+        }
+        else {
+            System.out.println(RED+"DISCARD ERROR"+ANSI_RESET);
+        }
+    }
+
+    public static cardClass bestCardShop;
     public static int getStatShop(int minHealth) {
+        bestCardShop = null;
         int max = Integer.MIN_VALUE;
         for (int i = 0; i < shop.size(); i++) {
             if (shop.get(i).getBuildingH() > minHealth) {
                 if (shop.get(i).getBuildingH() > max) {
                     max = shop.get(i).getBuildingH();
+                    bestCardShop = shop.get(i);
                 }
             }
         }
@@ -379,18 +401,30 @@ public class driver {
         gameDriver();
     }
 
+    public static int indexCardsCom(String card) {
+        int index = 0;
+        for (int i = 0; i < comHand.size(); i++) {
+            if (comHand.get(i).getCardType().equals(card)) {
+                index = i;
+            }
+        }
+        return index;
+    }
 
     // computer bot. I want to die
     public static void computerController() {
         System.out.println("Computer turn");
         if (searchCom("Gold") > 3) {
-            shop();
+            // shop();
             int max = Integer.MIN_VALUE;
             for (int i = 0; i < 3; i++) {
                 if (shop.get(i).getBuildingH() > 10) {
                     buyCard();
                 }
             }
+        }
+        else if (indexActionCards() >= 3) {
+            discard("Action", "Computer");
         }
     }
     public static int searchCom(String card) {
@@ -404,11 +438,43 @@ public class driver {
         
     }
 
-    // bot shop
-    public static void botShop() {
-        if (getStat("building-h", "computer") < 30) {
-            //buy good health card
+    public static ArrayList<cardClass> comGold = new ArrayList<>();
+    public static int getComGold() {
+        int total = 0;
+        for (int i = 0; i < comHand.size(); i++) {
+            if (comHand.get(i).getCardType().equals("Gold")) {
+                comGold.add(comHand.get(i));
+                total += comHand.get(i).getGold();
+            } 
+        }
+        return total;
+    }
 
+    public static int indexActionCards() {
+        int total = 0;
+        for (int i = 0; i < comHand.size(); i++) {
+            if (((((((((((((comHand.get(i).getActionValue() > 0))))))))))))) {
+                total+=1;
+            }
+        }
+        return total;
+    }
+
+    public static void compBuyCard(int shopIndex) {
+        int comDebt = 0;
+        int index = 0;
+        int cardPrice = bestCardShop.getBlank();
+        if ((getComGold() > 25) && (getStatShop(20) > 25)) {
+            shop.remove(bestCardShop);
+            while(comDebt < cardPrice) {
+                comDebt+=comGold.get(index).getGold();
+                index++;
+            }
+            comHand.add(bestCardShop);
+            
+        }
+        else {
+            // don't buy anything if com doesn't have any money
         }
     }
 
