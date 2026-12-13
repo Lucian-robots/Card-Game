@@ -119,7 +119,7 @@ public class driver {
     
     // prob changing this
     public static void discard(int index) {
-        discardPile.add(playerHand.get(index));
+        discardPile.add(playerHand.remove(index));
     }
 
     public static void startGame() {   
@@ -133,6 +133,7 @@ public class driver {
 
     public static ArrayList<cardClass> threeCardsShop = new ArrayList<>();
     public static void generateShop() {
+        threeCardsShop.clear();
         for (int i = 0; i < 12; i++) {
             cardClass c1 = new cardClass("Armory", 25, "30");
             shop.add(c1);
@@ -170,11 +171,11 @@ public class driver {
             }
             else if (playerHand.get(i).getCardType().equals("Base Building")) {
                 baseScore += 10;
-                baseBuildingCount++;
+                baseBuildingCount++; 
             }
             else {
-                System.out.println("ERROR");
-            }
+                System.out.println(".");
+            } 
             if (playerHand.get(i).getGold() == 5) {
                 fiveGoldC++;
             }
@@ -192,20 +193,27 @@ public class driver {
     }
 
     public static void shop() {
+        generateShop();
         Scanner scanner = new Scanner(System.in);
         int choice = 1000000;
-        while (choice != 4) {
-            System.out.println("Welcome to the shop! Do you want to 1. View your hand, 2. Look at things to buy, 3. Get advice on what to buy, 4. Exit shop");
+        while (choice != 5) {
+            System.out.println("Welcome to the shop! Do you want to 1. View your hand, 2. Look at things to buy, 3. Get advice on what to buy, 4. Buy something, 5. Exit shop");
             choice = scanner.nextInt();
             if (choice == 1) {
                 System.out.println("Your hand: " + playerHand);
             }
             else if (choice == 2) {
-                generateShop();
+                //generateShop();
                 System.out.println(threeCardsShop);
             }
             else if (choice == 3) {
                 getAdvice();
+            }
+            else if (choice == 4) {
+                buyCard();
+            }
+            else if (choice == 5) {
+                System.out.println("Exitting shop...");
             }
             else {
                 System.out.println("Invalid Input");
@@ -243,9 +251,9 @@ public class driver {
                     goldIndex-=1;
                     playerDebt+=playerGold.get(goldIndex).getGold();
                 }
+                System.out.println("You bought the card!");
+                playerHand.add(shop.remove(choice));
             }
-            System.out.println("You bought the card!");
-            playerHand.add(shop.remove(choice));
         }
         System.out.println("Exitting shop..."); 
     }
@@ -297,7 +305,7 @@ public class driver {
         int intInput;
         // should be when they stop playing
         while (playerHand.size() > 0) {
-            System.out.println(YELLOW+"You have " + playerHand.size() + " cards currently"+ANSI_RESET);
+            System.out.println(YELLOW+"\nYou have " + playerHand.size() + " cards currently"+ANSI_RESET);
             System.out.println(RED+"Your hand: "+ ANSI_RESET+ playerHand);
             // System.out.println("\nDECK:"+shuffledDeck+"\n");
             System.out.println(ANSI_UNDERLINE+"1. Drawing a card, 2. Playing a card, 3. Buy cards, and 4. Discarding a card (Only if you have more than 7 cards"+ANSI_RESET);
@@ -311,21 +319,32 @@ public class driver {
                 playCard();
             }
             else if (intInput == 3) {
-                System.out.println("");
+                System.out.println("Welcome to the shop!");
+                shop();
+            }
+            else if (intInput == 4) {
+                System.out.println("What card do you want to get rid of? " + playerHand + "\n" + ANSI_UNDERLINE + "Enter a card 1-"+playerHand.size() + " to discard");
+                int index = scanner.nextInt();
+                index-=1;
+                discard(index);
             }
             else {
-                gameDriver();
+                System.out.println("Invalid Input ");
             }
             
-
-
+            if (playerHand.size() > 10) {
+                System.out.println("Your hand is too big so you have to discard");
+                System.out.println("What will you discard: " + playerHand + " Enter a card 1-" + playerHand.size() + " to discard");
+                int discardIndex = scanner.nextInt();
+                discardIndex -= 1;
+                discard(discardIndex);
+            }
             //
             if (playerTurns == 1) {
                 System.out.println(RED+"You have an extra turn"+ANSI_RESET);
             }
-            else {
-
-            }
+            // computer turn here
+            computerController();
         }
     }
 
@@ -339,11 +358,11 @@ public class driver {
                 discardPile.add(comHand.remove(indexCardsCom("Skip next Turn")));
             }
             else if (type.equals("Gold")) {
-
+                discardPile.add(comHand.remove(indexCardsCom("Gold")));
             }
         }
-        else {
-            System.out.println(RED+"DISCARD ERROR"+ANSI_RESET);
+        else { 
+            System.out.println(RED+" DISCARD ERROR "+ANSI_RESET);
         }
     }
 
@@ -398,6 +417,7 @@ public class driver {
 
     public static void main(String[] args) {
         System.out.println(BLUE+"Welcome to unnamed card game!\n"+ANSI_RESET);
+        System.out.println("Card class cheat code: " + YELLOW + " Yellow cards are Gold" + ANSI_RESET + " , " + GREEN + "Green cards are " + ANSI_UNDERLINE + "BUILDING" + ANSI_RESET + GREEN + " cards. " + ANSI_RESET + "and " + RED +" Red cards are ACTION cards" + ANSI_RESET);
         gameDriver();
     }
 
@@ -415,18 +435,32 @@ public class driver {
     public static void computerController() {
         System.out.println("Computer turn");
         if (searchCom("Gold") > 3) {
+            System.out.println("Com is buying a card");
             // shop();
             int max = Integer.MIN_VALUE;
             for (int i = 0; i < 3; i++) {
                 if (shop.get(i).getBuildingH() > 10) {
                     buyCard();
                 }
-            }
+            } 
         }
         else if (indexActionCards() >= 3) {
+            System.out.println("Computer Discarding");
             discard("Action", "Computer");
         }
+        else if (comHand.size() > 10) {
+            discard("Gold", "Computer");
+            
+        }
+        else {
+            drawCardCom();
+        }
     }
+    
+    public static void drawCardCom() {
+        comHand.add(shuffledDeck.remove(0));
+    }
+
     public static int searchCom(String card) {
         int count = 0;
         for (int i = 0; i < comHand.size(); i++) {
