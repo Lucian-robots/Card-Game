@@ -1,18 +1,18 @@
-## Getting Started
+# CARD GAME — MAC SETUP
 
-Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
+I was bored so i made up a card game. The object of the game is to collect building cards. Rules are in the game itself.
 
-## Folder Structure
 
-The workspace contains two folders by default, where:
+This game is packaged with its own Java runtime. You do not need to install Java.
 
-- `src`: the folder to maintain sources
-- `lib`: the folder to maintain dependencies
+1. Extract the CardGame-macOS.zip file.
+2. Keep RunCardGame.command and the dist folder together; do not move the app out of the folder.
+3. Double-click RunCardGame.command to start the game.
 
-Meanwhile, the compiled output files will be generated in the `bin` folder by default.
+If macOS blocks the launcher:
+- Control-click RunCardGame.command and choose Open.
+- If a warning appears, choose Open again only if you trust the person who gave you this game.
 
-> If you want to customize the folder structure, open `.vscode/settings.json` and update the related settings there.
+If it still won’t open, go to System Settings > Privacy & Security and check for an “Open Anyway” option after trying to launch it. macOS may show security warnings for apps or files from unidentified developers. <citation src="1"></citation>
 
-## Dependency Management
-
-The `JAVA PROJECTS` view allows you to manage your dependencies. More details can be found [here](https://github.com/microsoft/vscode-java-dependency#manage-dependencies).
+If the game does not start, make sure you extracted the ZIP fully and kept the launcher and app together.
